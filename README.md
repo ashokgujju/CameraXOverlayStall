@@ -3,6 +3,18 @@
 A minimal app for a CameraX issue: an `OverlayEffect` never draws again when the first camera
 frame of a session arrives before the effect's output surface.
 
+## Status: fixed upstream
+
+- Issue: [issuetracker.google.com/issues/601253641](https://issuetracker.google.com/issues/601253641),
+  reported and marked fixed on 2026-12-29.
+- Fix: [android-review.googlesource.com/4539765](https://android-review.googlesource.com/4539765),
+  merged to `androidx-main`. `onFrameAvailable` now latches the frame before it checks for an
+  output surface, as the report suggested.
+
+Affects 1.7.0 and 1.8.0-alpha01; fixed in releases cut from `androidx-main` after 2026-12-29.
+
+## Versions
+
 CameraX 1.7.0 (`camera-core`, `camera-camera2`, `camera-lifecycle`, `camera-view`,
 `camera-effects`).
 
